@@ -1,0 +1,31 @@
+# This section defines the build settings for your site.
+[build]
+  # This specifies the directory where your serverless functions are located.
+  # Netlify will look in this directory for your function files.
+  functions = "netlify/functions"
+
+  # This specifies the directory that contains your static frontend assets.
+  # After the build process, Netlify will deploy the contents of this directory.
+  publish = "dist"
+
+# This section provides configuration for your serverless functions.
+[functions]
+  # This specifies the Python runtime version for your functions.
+  # It's important to use a version that is compatible with your dependencies.
+  python_runtime = "python3.9"
+
+# This section defines redirect and rewrite rules for your site.
+[[redirects]]
+  # This rule captures any requests made to /api/ and rewrites them
+  # to the corresponding Netlify Function.
+  from = "/api/*"
+
+  # The :splat placeholder in the 'to' path will be replaced with the
+  # wildcard value from the 'from' path. For example, a request to /api/predict
+  # will be routed to /.netlify/functions/predict.
+  to = "/.netlify/functions/:splat"
+
+  # The status code 200 indicates that this is a rewrite, not a redirect.
+  # This means the URL in the browser will remain the same, but the request
+  # will be handled by the specified function.
+  status = 200
